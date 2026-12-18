@@ -10,6 +10,7 @@ public interface IUserRepositroyService
 {
     Task<bool> CheckIfUserWithEmailExistAsync(string email);
     Task<Auth?> GetUserByEmailAddressAsync(string email);
+    Task<Auth?> GetUserByUserIdAsync(string userId);
     Task AddNewUserAsync(Auth user);
     Task SaveChangesAsync();
 
@@ -41,6 +42,11 @@ public class UserRepositroyService: IUserRepositroyService
     public  async Task SaveChangesAsync()
     {
         await _dbContext.SaveChangesAsync();
+    }
+
+    public Task<Auth?> GetUserByUserIdAsync(string userId)
+    {
+        return _dbContext.Users.FirstOrDefaultAsync((u) => u.UserId == new Guid(userId));
     }
 
 }

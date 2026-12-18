@@ -2,6 +2,9 @@ using ExpenseTracker.Data;
 using ExpenseTracker.Service;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +19,20 @@ builder.Services.AddDbContext<ExpenseDBContext>((options) =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("LocalConnectionString"));
 });
-
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer((options) =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters()
+    {
+          ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = "ExpenseTracker",
+            ValidAudience = "Users",
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration.GetValue<string>("SecretKey")))
+    };
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

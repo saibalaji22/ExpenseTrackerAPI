@@ -30,3 +30,10 @@ public class LoginRequestDTO
     [Required(AllowEmptyStrings = false)]
     public string Password{get; set;}
 }
+
+public class GetProfileResponseDTO
+{
+    public string Username{get; set;}
+    public string Email{get; set;}
+    
+}

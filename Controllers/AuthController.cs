@@ -1,6 +1,8 @@
 using System;
+using System.Security.Claims;
 using ExpenseTracker.Model.DTO;
 using ExpenseTracker.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ExpenseTracker.Controllers;
@@ -38,6 +40,26 @@ public class AuthController: ControllerBase
         catch(Exception ex)
         {
             return BadRequest(new {IsSuccess = false, Message = ex.Message});
+        }
+    }
+
+    [HttpGet("Me")]
+    [Authorize]
+    public async Task<ActionResult<GetProfileResponseDTO>> GetUserProfile()
+    {
+        try
+        {
+            string? userIdFromToken = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if(userIdFromToken is null)
+            {
+                return BadRequest(new {IsSuccess = false, Message = "Invalid token"});
+            }
+            GetProfileResponseDTO response = await _authService.GetProfile(userIdFromToken);
+            return Ok(new {IsSuccess = true, Message = "User found", User = response});
+        }
+        catch(Exception ex)
+        {
+            return NotFound(new {IsSuccess = false, Message = ex.Message});
         }
     }
 }

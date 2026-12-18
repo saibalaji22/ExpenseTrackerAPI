@@ -17,6 +17,7 @@ public interface IAuthService
 {
     Task<RegisterResponseDTO> Register(RegisteRequestDTO registerRequest);
     Task<RegisterResponseDTO> Login(LoginRequestDTO loginRequest);
+    Task<GetProfileResponseDTO> GetProfile(string userId);
 }
 public class AuthService : IAuthService
 {
@@ -71,6 +72,18 @@ public class AuthService : IAuthService
         return new RegisterResponseDTO(){AccessToken = jwtToken,RefreshToken = matchingUser.RefreshToken};
 
     }
+
+    public  async Task<GetProfileResponseDTO> GetProfile(string userId)
+    {
+        Auth? matchingUser = await _userRepoService.GetUserByUserIdAsync(userId);
+        if(matchingUser == null)
+        {
+            throw new Exception("User not found");
+        }
+        return new GetProfileResponseDTO(){Username = matchingUser.Username, Email = matchingUser.Email};
+    }
+    
+
     private string GenerateJWTToken(Auth user)
     {
         //Create claims
