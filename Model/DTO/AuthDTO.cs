@@ -14,3 +14,9 @@ public class RegisterDTO
     [Compare("Password",ErrorMessage = "Confirm password does not match with password")]
     public string? ConfirmPassword{get; set;}
 }
+
+public class RegisterResponseDTO
+{
+    public string? AccessToken{get; set;}
+    public string? RefreshToken{get; set;}
+}
