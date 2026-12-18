@@ -2,11 +2,12 @@ using System;
 using System.ComponentModel.DataAnnotations;
 namespace ExpenseTracker.Model.DTO;
 
-public class RegisterDTO
+public class RegisteRequestDTO
 {
     [Required(AllowEmptyStrings = false)]
     public string? UserName{get; set;}
     [Required(AllowEmptyStrings = false)]
+    [EmailAddress]
     public string? Email{get; set;}
     [Required(AllowEmptyStrings = false)]
     public string? Password{get; set;}
@@ -19,4 +20,13 @@ public class RegisterResponseDTO
 {
     public string? AccessToken{get; set;}
     public string? RefreshToken{get; set;}
+}
+
+public class LoginRequestDTO
+{
+    [Required(AllowEmptyStrings = false)]
+    [EmailAddress]
+    public string Email{get; set;}
+    [Required(AllowEmptyStrings = false)]
+    public string Password{get; set;}
 }
