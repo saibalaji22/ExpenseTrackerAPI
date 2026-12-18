@@ -1,0 +1,16 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+namespace ExpenseTracker.Model.DTO;
+
+public class RegisterDTO
+{
+    [Required(AllowEmptyStrings = false)]
+    public string? UserName{get; set;}
+    [Required(AllowEmptyStrings = false)]
+    public string? Email{get; set;}
+    [Required(AllowEmptyStrings = false)]
+    public string? Password{get; set;}
+    [Required(AllowEmptyStrings = false)]
+    [Compare("Password",ErrorMessage = "Confirm password does not match with password")]
+    public string? ConfirmPassword{get; set;}
+}
