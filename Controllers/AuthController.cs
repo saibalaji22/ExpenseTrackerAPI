@@ -1,4 +1,5 @@
 using System;
+using System.Formats.Asn1;
 using System.Security.Claims;
 using ExpenseTracker.Model.DTO;
 using ExpenseTracker.Service;
@@ -60,6 +61,20 @@ public class AuthController: ControllerBase
         catch(Exception ex)
         {
             return NotFound(new {IsSuccess = false, Message = ex.Message});
+        }
+    }
+    [HttpPost("Refresh")]
+    [AllowAnonymous]
+    public async Task<ActionResult<RefreshResponseDTO>> RefreshToken([FromBody] RefreshRequestDTO requestDTO)
+    {
+        try
+        {
+            RefreshResponseDTO response = await _authService.Refresh(requestDTO);
+            return Ok(new {IsSuccess = true, Message = "Refresh success", Data = response});
+        }
+        catch(Exception ex)
+        {
+            return BadRequest(new {IsSuccess = false, Message = ex.Message});
         }
     }
 }

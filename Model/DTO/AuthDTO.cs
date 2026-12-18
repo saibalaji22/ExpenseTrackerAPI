@@ -37,3 +37,16 @@ public class GetProfileResponseDTO
     public string Email{get; set;}
     
 }
+
+
+public class RefreshRequestDTO
+{
+    public string UserId{get; set;}
+    public string RefreshToken{get; set;}
+}
+
+public class RefreshResponseDTO
+{
+    public string AccessToken{get; set;}
+    public string RefreshToken{get; set;}
+}

@@ -18,6 +18,7 @@ public interface IAuthService
     Task<RegisterResponseDTO> Register(RegisteRequestDTO registerRequest);
     Task<RegisterResponseDTO> Login(LoginRequestDTO loginRequest);
     Task<GetProfileResponseDTO> GetProfile(string userId);
+    Task<RefreshResponseDTO> Refresh(RefreshRequestDTO refreshRequest);
 }
 public class AuthService : IAuthService
 {
@@ -84,6 +85,25 @@ public class AuthService : IAuthService
     }
     
 
+    public async Task<RefreshResponseDTO> Refresh(RefreshRequestDTO refreshRequest)
+    {
+        if(await _userRepoService.CheckIfRefreshTokenIsValid(refreshRequest.RefreshToken,refreshRequest.UserId) == false)
+        {
+            throw new Exception("Invalid refresh token");
+        }
+        Auth? matchingUser = await _userRepoService.GetUserByRefreshToken(refreshRequest.RefreshToken);
+        if(matchingUser == null)
+        {
+            throw new Exception("User not found");
+        }
+        string jwtToken = GenerateJWTToken(matchingUser);
+        string RefreshToken = GenerateRefreshToken();
+        matchingUser.RotatedRefreshToken = matchingUser.RefreshToken;
+        matchingUser.RefreshToken = RefreshToken;
+        await _userRepoService.SaveChangesAsync();
+        return new RefreshResponseDTO(){RefreshToken = RefreshToken,AccessToken = jwtToken};
+
+    }
     private string GenerateJWTToken(Auth user)
     {
         //Create claims

@@ -13,6 +13,8 @@ public interface IUserRepositroyService
     Task<Auth?> GetUserByUserIdAsync(string userId);
     Task AddNewUserAsync(Auth user);
     Task SaveChangesAsync();
+    Task<bool> CheckIfRefreshTokenIsValid(string refreshToken,string userId);
+    Task<Auth?> GetUserByRefreshToken(string refreshToken);
 
 }
 public class UserRepositroyService: IUserRepositroyService
@@ -47,6 +49,23 @@ public class UserRepositroyService: IUserRepositroyService
     public Task<Auth?> GetUserByUserIdAsync(string userId)
     {
         return _dbContext.Users.FirstOrDefaultAsync((u) => u.UserId == new Guid(userId));
+    }
+    
+    public async Task<bool> CheckIfRefreshTokenIsValid(string refreshToken,string userId)
+    {
+        Auth? matchingUser = await _dbContext.Users.FirstOrDefaultAsync((a) => a.RefreshToken == refreshToken);
+        
+        if(matchingUser == null || matchingUser.UserId != new Guid(userId) || matchingUser.RefreshToken != refreshToken || matchingUser.RefreshExpiryTime < DateTime.UtcNow || matchingUser.RotatedRefreshToken == refreshToken)
+        {
+            return false;
+        }
+        return true;
+    }
+
+    public async Task<Auth?> GetUserByRefreshToken(string refreshToken)
+    {
+        Auth? matchingUser = await _dbContext.Users.FirstOrDefaultAsync((a) => a.RefreshToken == refreshToken);
+        return matchingUser;
     }
 
 }
