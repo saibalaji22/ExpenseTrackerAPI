@@ -16,6 +16,7 @@ public class AuthConfig: IEntityTypeConfiguration<Auth>
         builder.HasMany((a) => a.expenses)
                 .WithOne((e) => e.User)
                 .HasForeignKey((e) => e.UserId)
-                .IsRequired();
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Cascade);
     }
 }

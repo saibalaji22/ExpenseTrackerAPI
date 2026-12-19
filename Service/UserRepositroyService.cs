@@ -16,6 +16,8 @@ public interface IUserRepositroyService
     Task<bool> CheckIfRefreshTokenIsValid(string refreshToken,string userId);
     Task<Auth?> GetUserByRefreshToken(string refreshToken);
 
+    Task DeleteUserByUser(Auth user);
+
 }
 public class UserRepositroyService: IUserRepositroyService
 {
@@ -66,6 +68,13 @@ public class UserRepositroyService: IUserRepositroyService
     {
         Auth? matchingUser = await _dbContext.Users.FirstOrDefaultAsync((a) => a.RefreshToken == refreshToken);
         return matchingUser;
+    }
+
+
+    public async Task DeleteUserByUser(Auth user)
+    {
+        _dbContext.Users.Remove(user);
+        await SaveChangesAsync();
     }
 
 }

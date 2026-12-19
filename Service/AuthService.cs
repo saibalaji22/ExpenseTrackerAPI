@@ -19,6 +19,7 @@ public interface IAuthService
     Task<RegisterResponseDTO> Login(LoginRequestDTO loginRequest);
     Task<GetProfileResponseDTO> GetProfile(string userId);
     Task<RefreshResponseDTO> Refresh(RefreshRequestDTO refreshRequest);
+    Task DeleteUser(string userId);
 }
 public class AuthService : IAuthService
 {
@@ -104,6 +105,17 @@ public class AuthService : IAuthService
         return new RefreshResponseDTO(){RefreshToken = RefreshToken,AccessToken = jwtToken};
 
     }
+
+    public async  Task DeleteUser(string userId)
+    {
+        Auth? matchingUser = await _userRepoService.GetUserByUserIdAsync(userId);
+        if(matchingUser == null)
+        {
+            throw new Exception("User not found");
+        }
+        await _userRepoService.DeleteUserByUser(matchingUser);
+    }
+
     private string GenerateJWTToken(Auth user)
     {
         //Create claims

@@ -77,4 +77,24 @@ public class AuthController: ControllerBase
             return BadRequest(new {IsSuccess = false, Message = ex.Message});
         }
     }
+    [HttpDelete("DeleteUser")]
+    [Authorize]
+    public async Task<ActionResult> DeleteUser()
+    {
+        try
+        {
+            string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if(userId == null)
+            {
+                return Unauthorized(new {IsSuccess = false, Message = "Invalid token"});
+            }
+            await _authService.DeleteUser(userId);
+            return Ok(new {IsSuccess = true, Message = "User deleted successfully"});
+        }
+        catch(Exception ex)
+        {
+            
+            return BadRequest(new {IsSuccess = false, Message = ex.Message});
+        }
+    }
 }
