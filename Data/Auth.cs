@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 
 namespace ExpenseTracker.Data;
 
@@ -11,5 +12,8 @@ public class Auth
     public string RefreshToken{get; set;} = string.Empty;
     public DateTime? RefreshExpiryTime{get; set;}
     public string? RotatedRefreshToken{get; set;}
+
+    [JsonIgnore]
+    public List<Expense> expenses{get; set;} = new List<Expense>();
 
 }

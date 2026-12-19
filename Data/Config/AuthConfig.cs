@@ -13,5 +13,9 @@ public class AuthConfig: IEntityTypeConfiguration<Auth>
         builder.Property((a) => a.Email).IsRequired().HasMaxLength(120);
         builder.Property((a) => a.HashedPassword).IsRequired();
         builder.Property((a) => a.RefreshToken).IsRequired();
+        builder.HasMany((a) => a.expenses)
+                .WithOne((e) => e.User)
+                .HasForeignKey((e) => e.UserId)
+                .IsRequired();
     }
 }
