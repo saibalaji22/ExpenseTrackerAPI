@@ -15,6 +15,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<IUserRepositroyService,UserRepositroyService>();
 builder.Services.AddScoped<IAuthService,AuthService>();
+builder.Services.AddScoped<IExpenseRepository,ExpenseRepository>();
+builder.Services.AddScoped<IExpenseService,ExpenseService>();
 builder.Services.AddDbContext<ExpenseDBContext>((options) =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("LocalConnectionString"));
